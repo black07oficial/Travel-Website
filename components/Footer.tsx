@@ -3,6 +3,19 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
+//the main page just a puch of components
+// use componet do't repeat your self , same column == component
+// use {} inside map and ul  , const can call on any place 
+// SOCIAL.title  ,  FOOTER_LINKS.map((columns))
+// add props to comp  <FooterCam title={title}>
+// props can be Const  <FooterColumn title={FOOTER_CONTACT_INFO.title}>
+// can make w-full to text 
+// nested map  
+// in footer use flex-wrap no flex-col md:flex-row not always
+// <p className="regular-14 w-full text-center text-gray-20">
+      // Company  {(new Date().getFullYear())}
+// </p>  
+
 const Footer = () => {
   return (
     <footer className="flexCenter mb-24">
@@ -11,7 +24,7 @@ const Footer = () => {
           <Link href="/" className="mb-10">
             <Image src="hilink-logo.svg" alt="logo" width={74} height={29}/>
           </Link>
-
+                 
           <div className='flex flex-wrap gap-10 sm:justify-between md:flex-1'>
             {FOOTER_LINKS.map((columns) => (
               <FooterColumn title={columns.title}>
@@ -19,8 +32,8 @@ const Footer = () => {
                   {columns.links.map((link) => (
                     <Link href="/" key={link}>
                       {link}
-                    </Link>
-                  ))}
+                    </Link>  
+                  ))}   
                 </ul>
               </FooterColumn>
             ))}
@@ -59,11 +72,16 @@ const Footer = () => {
         </div>
 
         <div className="border bg-gray-20" />
-        <p className="regular-14 w-full text-center text-gray-30">2023 Hilink | All rights reserved</p>
+        <p className="regular-14 w-full text-center text-gray-30">
+          2023 Hilink | All rights reserved
+          </p>
+      <p className="regular-14 w-full text-center text-gray-20">
+          {(new Date().getFullYear())}
+       </p>  
       </div>
     </footer>
   )
-}
+}   
 
 type FooterColumnProps = {
   title: string;
@@ -74,9 +92,10 @@ const FooterColumn = ({ title, children }: FooterColumnProps) => {
   return (
     <div className="flex flex-col gap-5">
       <h4 className="bold-18 whitespace-nowrap">{title}</h4>
-      {children}
+      {children}  
     </div>
   )
 }
+
 
 export default Footer
